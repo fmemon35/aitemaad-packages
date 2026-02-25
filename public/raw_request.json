@@ -1,0 +1,24 @@
+{
+    "_token": "sq2nSclKps6DKlnYCkHVQHWHMctJTNkzVTMTaw3Z",
+    "_token_debug": "sq2nSclKps6DKlnYCkHVQHWHMctJTNkzVTMTaw3Z",
+    "sale_type": "tax",
+    "rate_type": "pc",
+    "date": "2025-12-07",
+    "delivery_time": "23:28",
+    "customer_id": "5",
+    "builty_no": "11",
+    "purchase_order": "22",
+    "company_name": null,
+    "bill_due_date": "2025-12-07",
+    "items": [
+        {
+            "product_id": "2",
+            "ctn": "10",
+            "pcs_per_ctn": "100",
+            "quantity_pcs": "1000",
+            "gross_decimal": "6.944",
+            "rate": "10",
+            "amount": "10000.00"
+        }
+    ]
+}

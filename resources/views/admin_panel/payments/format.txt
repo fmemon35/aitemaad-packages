@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Delivery Challan - {{ $gp->gp_number }}</title>
+
+    <style>
+        @page { size: A4; margin: 12mm; }
+
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            margin: 0;
+            padding: 0;
+            color: #000;
+        }
+
+        .page {
+            width: 150mm; /* EXACT booklet width */
+            margin-left: 0; /* left aligned like book */
+        }
+
+        /* TOP HEADING */
+        .title {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            margin-top: 0;
+            text-transform: uppercase;
+        }
+
+        /* COMPANY BLOCK (LEFT TOP — EXACT booklet style) */
+        .company-block {
+            width: 70mm;
+            line-height: 14px;
+            font-size: 11px;
+            float: left;
+        }
+
+        .company-name {
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        /* RIGHT SIDE BOXES (Builty#, PO#, Date, Time, Challan#) */
+        .right-boxes {
+            width: 70mm;
+            float: right;
+            font-size: 11px;
+        }
+
+        .info-row {
+            display: flex;
+            margin-bottom: 2px;
+            align-items: center;
+        }
+
+        .label {
+            width: 32mm;
+            font-weight: bold;
+        }
+
+        .value-box {
+            border: 1px solid #000;
+            height: 6mm;
+            width: 32mm;
+            padding-left: 2mm;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Delivery Challan # */
+        .challan-row {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        /* CUSTOMER BOX (left center) */
+        .customer-box {
+            border: 1px solid #000;
+            width: 60mm;    /* 40% of page approximately */
+            height: 35mm;   /* 3.5 cm EXACT */
+            padding: 3mm;
+            margin-top: 50px; /* space below header */
+            font-size: 11px;
+        }
+
+        .clear { clear: both; }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- TOP TITLE -->
+    <div class="title">DELIVERY CHALLAN</div>
+
+    <!-- LEFT COMPANY INFO -->
+    <div class="company-block">
+        <div class="company-name">SHOUKAT GLASS WORKS</div>
+        <div>Manufacturers of ALL KINDS OF GLASS BOTTLES</div>
+        <div>Gosha Nala, Hyderabad, Sindh</div>
+        <div>Ph: 022-XXXXXXX | Cell: 03XX-XXXXXXX</div>
+    </div>
+
+    <!-- RIGHT SIDE BOXES -->
+    <div class="right-boxes">
+
+        <div class="challan-row">
+            Delivery Challan #: {{ $gp->gp_number }}
+        </div>
+
+        <div class="info-row">
+            <div class="label">Builty #:</div>
+            <div class="value-box">{{ $gp->builty_no }}</div>
+        </div>
+
+        <div class="info-row">
+            <div class="label">Purchase Order #:</div>
+            <div class="value-box">{{ $gp->purchase_order_no }}</div>
+        </div>
+
+        <div class="info-row">
+            <div class="label">Delivery Date:</div>
+            <div class="value-box">
+                {{ \Carbon\Carbon::parse($gp->date)->format('d-m-Y') }}
+            </div>
+        </div>
+
+        <div class="info-row">
+            <div class="label">Delivery Time:</div>
+            <div class="value-box">{{ $gp->delivery_time }}</div>
+        </div>
+
+    </div>
+
+    <div class="clear"></div>
+
+    <!-- CUSTOMER BOX -->
+    <div class="customer-box">
+        <strong>Customer:</strong> {{ $gp->customer->name }}<br>
+        <strong>Phone:</strong> {{ $gp->customer->phone ?? '' }}
+    </div>
+<!-- ITEMS TABLE (EXACT BOOKLET STYLE) -->
+    <style>
+        table.items {
+            width: 150mm; /* same narrow booklet width */
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 11px;
+        }
+
+        table.items th,
+        table.items td {
+            border: 1px solid #000;
+            padding: 3px 2px;
+            text-align: center;
+        }
+
+        table.items th {
+            font-weight: bold;
+            background: #f3f3f3;
+        }
+
+        /* Column Widths (Measured from booklet layout) */
+        th.sn      { width: 10mm; }
+        th.desc    { width: 50mm; }
+        th.ctn     { width: 15mm; }
+        th.pcsctn  { width: 20mm; }
+        th.totalpcs{ width: 20mm; }
+        th.gross   { width: 15mm; }
+        th.rate    { width: 20mm; }
+        th.amount  { width: 25mm; }
+    </style>
+
+    <table class="items">
+        <thead>
+            <tr>
+                <th class="sn">SN</th>
+                <th class="desc">Description</th>
+                <th class="ctn">Ctn</th>
+                <th class="pcsctn">Pcs/Ctn</th>
+                <th class="totalpcs">Total Pcs</th>
+                <th class="gross">Gross</th>
+                <th class="rate">Rate</th>
+                <th class="amount">Amount</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @php $i=1; @endphp
+
+            @foreach($gp->items as $item)
+            <tr>
+                <td>{{ $i++ }}</td>
+
+                <!-- DESCRIPTION -->
+                <td>{{ $item->product->name }}</td>
+
+                <!-- CTN -->
+                <td>{{ $item->ctn ?? '-' }}</td>
+
+                <!-- PCS/CTN -->
+                <td>{{ $item->pcs_per_ctn ?? '-' }}</td>
+
+                <!-- TOTAL PCS -->
+                <td>{{ number_format($item->quantity_pcs) }}</td>
+
+                <!-- GROSS -->
+                <td>{{ number_format($item->gross_decimal, 3) }}</td>
+
+                <!-- RATE -->
+                <td>{{ number_format($item->rate, 2) }}</td>
+
+                <!-- AMOUNT -->
+                <td>{{ number_format($item->amount, 2) }}</td>
+            </tr>
+            @endforeach
+        </tbody>
+    </table>
+
+    <!-- BOTTOM SECTION -->
+    <div style="margin-top: 20px; width: 150mm; display: flex; justify-content: space-between;">
+
+        <!-- RECEIVED BY -->
+        <div style="width: 40mm; text-align: center;">
+            _____________________ <br>
+            <strong>Received By</strong>
+        </div>
+
+        <!-- APPROVED BY -->
+        <div style="width: 40mm; text-align: center;">
+            _____________________ <br>
+            <strong>Approved By</strong>
+        </div>
+
+        <!-- TOTAL CTN IN FIGURE (WORDS) -->
+        <div style="border: 1px solid #000; width: 45mm; padding: 4px; text-align: center; font-size: 11px;">
+            <strong>Total Ctn in Figure:</strong><br>
+            {{ numberToWords($gp->items->sum('ctn')) }} Cartons
+        </div>
+    </div>
+<!-- NUMBER TO WORDS FUNCTION (PHP HELPER INSIDE BLADE) -->
+    @php
+        function numberToWords($num) {
+            $ones = [
+                0=>"Zero",1=>"One",2=>"Two",3=>"Three",4=>"Four",5=>"Five",6=>"Six",
+                7=>"Seven",8=>"Eight",9=>"Nine",10=>"Ten",11=>"Eleven",12=>"Twelve",
+                13=>"Thirteen",14=>"Fourteen",15=>"Fifteen",16=>"Sixteen",17=>"Seventeen",
+                18=>"Eighteen",19=>"Nineteen"
+            ];
+
+            $tens = [
+                2=>"Twenty",3=>"Thirty",4=>"Forty",5=>"Fifty",
+                6=>"Sixty",7=>"Seventy",8=>"Eighty",9=>"Ninety"
+            ];
+
+            if ($num < 20) return $ones[$num];
+            if ($num < 100)
+                return $tens[intval($num/10)] . " " . ($num%10 != 0 ? $ones[$num%10] : "");
+
+            if ($num < 1000)
+                return $ones[intval($num/100)] . " Hundred " . ($num%100 != 0 ? numberToWords($num%100) : "");
+
+            return $num;
+        }
+    @endphp
+
+</div> <!-- END PAGE WRAPPER -->
+
+<script>
+    window.onload = function() {
+        setTimeout(() => { window.print(); }, 400);
+    };
+</script>
+
+</body>
+</html>

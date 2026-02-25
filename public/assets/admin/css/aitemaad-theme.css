@@ -1,0 +1,399 @@
+/* ===========================
+   AITEMAAD PACKAGES THEME
+   =========================== */
+
+/* SIDEBAR */
+.sidebar,
+.main-sidebar {
+    background: linear-gradient(180deg, #0F766E, #1492b8) !important;
+}
+
+/* SIDEBAR TEXT */
+.sidebar a,
+.sidebar span,
+.main-sidebar a {
+    color: #ECFEFF !important;
+}
+
+/* ACTIVE MENU */
+.sidebar .active,
+.sidebar li.active > a {
+    background: rgba(20, 184, 166, 0.25) !important;
+    border-left: 4px solid #2DD4BF;
+}
+
+/* NAVBAR / TOP BAR */
+.navbar,
+.topbar,
+.header {
+    background: linear-gradient(90deg, #0F766E, #14B8A6) !important;
+}
+
+/* NAVBAR TEXT & ICONS */
+.navbar *,
+.topbar * {
+    color: #ECFEFF !important;
+}
+/* ===============================
+   NAVBAR – AITEMAAD PACKAGES
+   =============================== */
+
+/* Main navbar background */
+.navbar-wrapper {
+    background: linear-gradient(90deg, #0F766E, #1492b8) !important;
+}
+
+/* bg--dark override */
+.navbar-wrapper.bg--dark {
+    background: linear-gradient(90deg, #0F766E, #1492b8) !important;
+}
+
+/* Navbar text & icons */
+.navbar-wrapper,
+.navbar-wrapper * {
+    color: #0c0c0c !important;
+}
+
+/* Search box background */
+.navbar-search-field {
+    background: rgba(255, 255, 255, 0.15) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.navbar-search-field::placeholder {
+    color: #E0F2F1;
+}
+
+/* Toggle button */
+#toggleSidebar,
+.res-sidebar-open-btn {
+    background: rgba(255,255,255,0.15) !important;
+    color: #ffffff !important;
+    border: none;
+}
+
+/* User dropdown */
+.navbar-user__name,
+.navbar-user__info span {
+    color: #0f0f0f !important;
+}
+/* =====================================================
+   AITEMAAD PACKAGES – SIDEBAR (FINAL OVERRIDE)
+   ===================================================== */
+
+/* Sidebar main container */
+.sidebar,
+.sidebar.bg--dark,
+.sidebar__inner {
+    background: linear-gradient(180deg, #064E3B, #0F766E) !important;
+}
+
+/* Logo area */
+.sidebar__logo {
+    background: rgba(0, 0, 0, 0.15);
+    padding: 15px 0;
+
+}
+
+/* Menu wrapper */
+.sidebar_menu-wrapper {
+    background: transparent !important;
+}
+
+/* Main menu */
+.sidebar__menu {
+    padding: 10px 0;
+}
+
+/* Menu items */
+.sidebar-menu-item > a,
+.sidebar-menu-item > a.nav-link {
+    color: #ECFEFF !important;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Menu icons */
+.sidebar-menu-item .menu-icon {
+    color: #99F6E4 !important;
+    font-size: 18px;
+}
+
+/* Menu title */
+.sidebar-menu-item .menu-title {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Hover effect */
+.sidebar-menu-item > a:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+}
+
+/* Active menu */
+.sidebar-menu-item.active > a,
+.sidebar-menu-item.open > a {
+    background: rgba(45, 212, 191, 0.25) !important;
+    border-left: 4px solid #2DD4BF;
+    color: #ffffff !important;
+}
+
+/* Dropdown arrow / open state */
+.sidebar-dropdown > a::after {
+    color: #A7F3D0 !important;
+}
+
+/* Submenu */
+.sidebar-submenu {
+    background: rgba(0, 0, 0, 0.18) !important;
+    padding-left: 10px;
+}
+
+/* Submenu items */
+.sidebar-submenu .sidebar-menu-item > a {
+    padding: 10px 20px 10px 35px;
+    font-size: 13px;
+    color: #D1FAE5 !important;
+}
+
+/* Submenu hover */
+.sidebar-submenu .sidebar-menu-item > a:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+}
+
+/* Close button (mobile) */
+.res-sidebar-close-btn {
+    background: transparent;
+    color: #ECFEFF !important;
+    font-size: 20px;
+}
+
+/* Bottom brand text */
+.sidebar .text--warning {
+    color: #FACC15 !important;
+    font-weight: 700;
+}
+
+.sidebar .text--primary {
+    color: #5EEAD4 !important;
+    font-weight: 700;
+}
+/* =====================================================
+   NAVBAR – AITEMAAD PACKAGES
+   ===================================================== */
+
+.navbar-wrapper,
+.navbar-wrapper.bg--dark {
+    background: linear-gradient(90deg, #064E3B, #0F766E) !important;
+}
+
+.navbar-wrapper *,
+.navbar-wrapper a,
+.navbar-wrapper i {
+    color: #0e0f0f !important;
+}
+
+/* Search field */
+.navbar-search-field {
+    background: rgba(255,255,255,0.15) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255,255,255,0.25);
+}
+
+.navbar-search-field::placeholder {
+    color: #CCFBF1;
+}
+
+/* Toggle buttons */
+#toggleSidebar,
+.res-sidebar-open-btn {
+    background: rgba(255,255,255,0.15) !important;
+    color: #ffffff !important;
+    border: none;
+}
+/* =====================================================
+   AITEMAAD PACKAGES – DASHBOARD CARDS
+   ===================================================== */
+
+/* Generic card */
+.card,
+.dashboard-card,
+.widget,
+.widget-card {
+    border-radius: 14px !important;
+    border: none !important;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08) !important;
+    overflow: hidden;
+}
+
+/* Card padding */
+.card-body,
+.widget-body {
+    padding: 20px !important;
+}
+
+/* Card title */
+.card-title,
+.widget-title,
+.card h4,
+.card h5 {
+    font-weight: 600;
+    color: #ECFEFF;
+}
+
+/* Card value / number */
+.card h2,
+.card h3,
+.widget h2,
+.widget h3 {
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* ===============================
+   INDIVIDUAL CARD COLORS
+   =============================== */
+
+/* Customers */
+.card-customers,
+.bg-customers {
+    background: linear-gradient(135deg, #0F766E, #14B8A6) !important;
+}
+
+/* Total Sales */
+.card-sales,
+.bg-sales {
+    background: linear-gradient(135deg, #0284C7, #38BDF8) !important;
+}
+
+/* Today Sales */
+.card-today-sales,
+.bg-today {
+    background: linear-gradient(135deg, #F59E0B, #FBBF24) !important;
+}
+
+/* Payments / Cash */
+.card-payments,
+.bg-payments {
+    background: linear-gradient(135deg, #BE123C, #FB7185) !important;
+}
+
+/* ===============================
+   CARD ICONS
+   =============================== */
+
+.card i,
+.widget i {
+    font-size: 36px;
+    opacity: 0.9;
+    color: #ECFEFF !important;
+}
+
+/* ===============================
+   HOVER EFFECT
+   =============================== */
+
+.card:hover,
+.widget:hover {
+    transform: translateY(-4px);
+    transition: all 0.25s ease;
+}
+/* =====================================================
+   SIDEBAR SCROLL FIX – AITEMAAD PACKAGES
+   ===================================================== */
+
+/* Sidebar full height */
+.sidebar {
+    height: 100vh !important;
+    overflow: hidden;
+}
+
+/* Actual scroll area */
+.sidebar__inner {
+    height: 100%;
+    overflow-y: auto !important;
+    overflow-x: hidden;
+    padding-bottom: 20px;
+}
+
+/* Smooth scroll */
+.sidebar__inner {
+    scrollbar-width: thin;
+    scrollbar-color: #2DD4BF transparent;
+}
+
+/* Chrome / Edge scrollbar */
+.sidebar__inner::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar__inner::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar__inner::-webkit-scrollbar-thumb {
+    background-color: #2DD4BF;
+    border-radius: 10px;
+}
+/* =====================================================
+   SIDEBAR MENU TEXT FIX – ONE LINE
+   ===================================================== */
+
+/* Menu link layout */
+.sidebar-menu-item > a,
+.sidebar-menu-item > a.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;       /* 🔥 prevent wrap */
+}
+
+/* Menu title text */
+.sidebar-menu-item .menu-title {
+    font-size: 10px !important;   /* 🔽 smaller text */
+    line-height: 1.2;
+    white-space: nowrap;          /* 🔥 force single line */
+    overflow: hidden;
+    text-overflow: ellipsis;      /* ... if too long */
+}
+
+/* Icons size */
+.sidebar-menu-item .menu-icon {
+    font-size: 14px !important;
+    min-width: 18px;
+    text-align: center;
+}
+.card-header {
+    color: #1f2937 !important;
+    background-color: #f8fafc !important;
+}
+.bg-light{
+    color: #1f2937 !important;
+    background-color: #f8fafc !important;
+}
+
+
+/* =========================================
+   GLOBAL FLOATING TABLE SYSTEM
+========================================= */
+
+.wide-table{
+    min-width:1600px !important;
+}
+
+.floating-scroll-bar{
+    position: fixed;
+    height: 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    background:#e5e7eb;
+    z-index:9999;
+}
+.page-heading{
+    color:#0c910c !important;
+}
